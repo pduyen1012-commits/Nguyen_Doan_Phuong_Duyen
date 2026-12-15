@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Nguyễn Đoàn Phương Duyên</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: #f3f8fc;
+    color: #263c52;
+}
+
+header {
+    background: rgba(255,255,255,0.95);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #dce8f1;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: #5485aa;
+}
+
+nav a {
+    text-decoration: none;
+    color: #425a70;
+    margin-left: 22px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #83b7d8;
+}
+
+section {
+    padding: 75px 9%;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 570px;
+    background: linear-gradient(120deg, #e1f0fa, #f8fbff);
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.tag {
+    display: inline-block;
+    background: white;
+    color: #6598bb;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.25;
+    color: #345d7d;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    line-height: 1.9;
+    color: #63798d;
+    max-width: 500px;
+}
+
+.hero-img {
+    flex: 0 0 310px;
+}
+
+.hero-img img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 45% 45% 20px 20px;
+    border: 10px solid white;
+    box-shadow: 0 12px 30px #cbdce9;
+}
+
+.btn {
+    display: inline-block;
+    background: #669bc0;
+    color: white;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+    margin-top: 25px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #416f95;
+    transform: translateY(-3px);
+}
+
+.section-title {
+    text-align: center;
+    color: #416f95;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-sub {
+    text-align: center;
+    color: #899baa;
+    font-size: 14px;
+    margin-bottom: 40px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-content img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #e1ebf3;
+}
+
+.about-box p {
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f6;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-box strong {
+    color: #5687aa;
+}
+
+.hobby-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+}
+
+.hobby-main {
+    position: relative;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.hobby-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    transition: 0.4s;
+}
+
+.hobby-main:hover img,
+.hobby-card:hover img {
+    transform: scale(1.05);
+}
+
+.hobby-main .overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 35px 25px;
+    color: white;
+    background: linear-gradient(transparent, #17354fc9);
+}
+
+.hobby-main h3 {
+    font-size: 25px;
+}
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.hobby-card {
+    position: relative;
+    min-height: 205px;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.hobby-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.hobby-card p {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 18px 10px;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(transparent, #1e354dce);
+}
+
+.quote {
+    text-align: center;
+    margin-top: 35px;
+    color: #668dab;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.strengths {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.strength-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 22px #e1ebf3;
+    transition: 0.3s;
+}
+
+.strength-card:hover {
+    transform: translateY(-7px);
+}
+
+.strength-card .emoji {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.strength-card h3 {
+    color: #5485aa;
+    margin-bottom: 10px;
+}
+
+.strength-card p {
+    color: #788b9b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dream {
+    background: linear-gradient(120deg, #dceefa, #eff7fc);
+    text-align: center;
+}
+
+.dream h2 {
+    color: #416f95;
+    font-size: 31px;
+    margin-bottom: 18px;
+}
+
+.dream p {
+    max-width: 650px;
+    margin: auto;
+    color: #607b91;
+    line-height: 1.9;
+}
+
+.music {
+    text-align: center;
+}
+
+.music-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #e1ebf3;
+}
+
+.music-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.music-box h3 {
+    color: #416f95;
+    margin-bottom: 10px;
+}
+
+.music-box p {
+    color: #8295a5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    background: #dceefa;
+    color: #547b99;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 15px 5%;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 11px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 45px;
+    }
+
+    .hero-img {
+        flex: auto;
+        width: 230px;
+    }
+
+    .hero-img img {
+        height: 290px;
+    }
+
+    .about-content,
+    .hobby-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hobby-main {
+        min-height: 300px;
+    }
+
+    .hobby-card {
+        min-height: 160px;
+    }
+
+    .strengths {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Duyên's Portfolio</div>
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#hobby">Sở thích</a>
+        <a href="#strength">Sở trường</a>
+        <a href="#dream">Ước mơ</a>
+        <a href="#music">Âm nhạc</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <span class="tag">✦ Xin chào, mình là ✦</span>
+        <h1>Nguyễn Đoàn<br>Phương Duyên</h1>
+        <p>
+            Chào mừng mọi người đến với không gian nhỏ của mình!
+            Mình là một cô gái yêu thích khám phá, học hỏi và luôn
+            cố gắng từng ngày để thực hiện những ước mơ của bản thân.
+        </p>
+        <a href="#about" class="btn">Khám phá thêm →</a>
+    </div>
+
+    <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800"
+        alt="Ảnh đại diện">
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">Giới thiệu về mình</h2>
+    <p class="section-sub">Một chút thông tin về cô gái mang tên Phương Duyên ♡</p>
+
+    <div class="about-content">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800"
+        alt="Khoảnh khắc tuổi trẻ">
+
+        <div class="about-box">
+            <p><strong>Họ và tên:</strong> Nguyễn Đoàn Phương Duyên</p>
+            <p><strong>Quê quán:</strong> Khánh Hòa</p>
+            <p><strong>Email:</strong> ngdpd0102@gmail.com</p>
+            <p><strong>Môn học yêu thích:</strong> Sinh học</p>
+            <p><strong>Ước mơ:</strong> Trở thành Bác sĩ Quân y</p>
+            <p><strong>Phương châm:</strong> Không ngừng cố gắng và tin vào bản thân.</p>
+        </div>
+    </div>
+</section>
+
+<section id="hobby">
+    <h2 class="section-title">Những điều mình yêu thích</h2>
+    <p class="section-sub">Những điều giản dị làm nên màu sắc riêng của mình ♡</p>
+
+    <div class="hobby-layout">
+        <div class="hobby-main">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000"
+            alt="Biển xanh">
+            <div class="overlay">
+                <h3>Yêu biển và thiên nhiên</h3>
+                <p>Mình thích cảm giác bình yên khi được hòa mình vào thiên nhiên.</p>
+            </div>
+        </div>
+
+        <div class="hobby-grid">
+            <div class="hobby-card">
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Hoa">
+                <p>🌷 Yêu hoa</p>
+            </div>
+
+            <div class="hobby-card">
+                <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600" alt="Âm nhạc">
+                <p>🎧 Nghe nhạc</p>
+            </div>
+
+            <div class="hobby-card">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600" alt="Máy ảnh">
+                <p>📸 Chụp ảnh</p>
+            </div>
+
+            <div class="hobby-card">
+                <img src="https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?w=600" alt="Đọc sách">
+                <p>📖 Đọc sách</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="quote">
+        “Hạnh phúc đôi khi chỉ đơn giản là được làm những điều mình yêu thích.”
+    </div>
+</section>
+
+<section id="strength">
+    <h2 class="section-title">Sở trường và tính cách</h2>
+    <p class="section-sub">Những điều mình luôn muốn phát huy mỗi ngày</p>
+
+    <div class="strengths">
+        <div class="strength-card">
+            <div class="emoji">🌱</div>
+            <h3>Ham học hỏi</h3>
+            <p>Luôn chủ động tìm hiểu kiến thức mới và cố gắng hoàn thiện bản thân.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="emoji">💙</div>
+            <h3>Biết quan tâm</h3>
+            <p>Luôn trân trọng gia đình, bạn bè và sẵn sàng chia sẻ với mọi người.</p>
+        </div>
+
+        <div class="strength-card">
+            <div class="emoji">✨</div>
+            <h3>Kiên trì</h3>
+            <p>Không dễ dàng từ bỏ mục tiêu và luôn cố gắng vượt qua khó khăn.</p>
+        </div>
+    </div>
+</section>
+
+<section class="dream" id="dream">
+    <h2>Ước mơ tương lai ✨</h2>
+    <p>
+        Mình mong muốn trở thành một Bác sĩ Quân y trong tương lai.
+        Đây không chỉ là ước mơ nghề nghiệp mà còn là mục tiêu để mình
+        cố gắng học tập, rèn luyện kiến thức, bản lĩnh và tinh thần trách nhiệm.
+        Mình hy vọng có thể dùng kiến thức của bản thân để chăm sóc và giúp đỡ mọi người.
+    </p>
+    <a href="#music" class="btn">Khám phá sở thích âm nhạc</a>
+</section>
+
+<section class="music" id="music">
+    <h2 class="section-title">Âm nhạc của mình 🎵</h2>
+    <p class="section-sub">Một chút giai điệu cho những ngày thật vui</p>
+
+    <div class="music-box">
+        <div class="music-icon">🎧</div>
+        <h3>Phép Màu ✨</h3>
+        <p>
+            Một giai điệu nhẹ nhàng, mang đến những cảm xúc
+            đặc biệt và những khoảnh khắc thật đẹp.
+        </p>
+
+        <a href="https://UMVN.lnk.to/phepmau"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn">
+           ♫ Nghe nhạc Phép Màu
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>♡ Cảm ơn bạn đã ghé thăm Portfolio của Phương Duyên ♡</p>
+    <p>Made with love | 2026</p>
+</footer>
+
+</body>
+</html>
